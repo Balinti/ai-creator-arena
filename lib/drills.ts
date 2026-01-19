@@ -22,6 +22,9 @@ export interface Drill {
 
 export async function getActiveDrill(): Promise<Drill | null> {
   const supabase = await createClient()
+  if (!supabase) {
+    return null
+  }
   const now = new Date().toISOString()
 
   const { data, error } = await supabase
@@ -52,6 +55,9 @@ export async function getActiveDrill(): Promise<Drill | null> {
 
 export async function getDrillById(id: string): Promise<Drill | null> {
   const supabase = await createClient()
+  if (!supabase) {
+    return null
+  }
 
   const { data } = await supabase
     .from('drills')
@@ -93,6 +99,9 @@ Your writing should create tension and reveal something about your character's p
 export async function seedDefaultDrill(): Promise<{ success: boolean; drill?: Drill; error?: string }> {
   try {
     const adminClient = createAdminClient()
+    if (!adminClient) {
+      return { success: false, error: 'Supabase not configured' }
+    }
 
     // Check if any active drill exists
     const { data: existing } = await adminClient

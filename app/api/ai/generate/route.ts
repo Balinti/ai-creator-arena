@@ -21,8 +21,12 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient();
     const adminClient = createAdminClient();
 
+    if (!adminClient) {
+      return NextResponse.json({ error: "Service not configured" }, { status: 503 });
+    }
+
     // Get user if authenticated
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = supabase ? (await supabase.auth.getUser()).data.user : null;
 
     // Get drill
     const { data: drill, error: drillError } = await adminClient
@@ -35,7 +39,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Drill not found" }, { status: 404 });
     }
 
-    if (user && runId) {
+    if (user && runId && supabase) {
       // Authenticated user - check run budget
       const { data: run, error: runError } = await supabase
         .from("runs")

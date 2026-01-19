@@ -16,6 +16,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { submissionId } = await params;
   const adminClient = createAdminClient();
 
+  if (!adminClient) {
+    return notFound();
+  }
+
   const { data: submission } = await adminClient
     .from("submissions")
     .select(`
@@ -59,6 +63,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SharePage({ params }: PageProps) {
   const { submissionId } = await params;
   const adminClient = createAdminClient();
+
+  if (!adminClient) {
+    notFound();
+  }
 
   // Fetch submission with drill and evaluation
   const { data: submission } = await adminClient

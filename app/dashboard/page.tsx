@@ -17,16 +17,20 @@ export default async function DashboardPage() {
   const stripeConfig = getStripeConfig();
 
   // Fetch recent submissions
-  const { data: submissions } = await supabase
-    .from("submissions")
-    .select(`
-      *,
-      drill:drills(title),
-      evaluation:evaluations(rubric_scores, overall_summary)
-    `)
-    .eq("user_id", user.id)
-    .order("submitted_at", { ascending: false })
-    .limit(10);
+  let submissions = null;
+  if (supabase) {
+    const result = await supabase
+      .from("submissions")
+      .select(`
+        *,
+        drill:drills(title),
+        evaluation:evaluations(rubric_scores, overall_summary)
+      `)
+      .eq("user_id", user.id)
+      .order("submitted_at", { ascending: false })
+      .limit(10);
+    submissions = result.data;
+  }
 
   // Calculate stats
   const totalSubmissions = submissions?.length || 0;

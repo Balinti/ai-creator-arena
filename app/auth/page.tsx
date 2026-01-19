@@ -32,6 +32,7 @@ function AuthContent() {
   // Check if already authenticated
   useEffect(() => {
     const checkUser = async () => {
+      if (!supabase) return;
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         router.push(redirectTo);
@@ -46,6 +47,7 @@ function AuthContent() {
     setError(null);
 
     try {
+      if (!supabase) { setError("Service not configured"); setLoading(false); return; }
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -78,6 +80,7 @@ function AuthContent() {
     setError(null);
 
     try {
+      if (!supabase) { setError("Service not configured"); setLoading(false); return; }
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,

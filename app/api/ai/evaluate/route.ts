@@ -21,10 +21,14 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient();
     const adminClient = createAdminClient();
 
-    // Get user if authenticated
-    const { data: { user } } = await supabase.auth.getUser();
+    if (!adminClient) {
+      return NextResponse.json({ error: "Service not configured" }, { status: 503 });
+    }
 
-    if (user && body.submissionId) {
+    // Get user if authenticated
+    const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+
+    if (user && body.submissionId && supabase) {
       // Authenticated user - evaluate existing submission
       const { submissionId } = authedRequestSchema.parse(body);
 

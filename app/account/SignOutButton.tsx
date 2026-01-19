@@ -14,7 +14,7 @@ export function SignOutButton() {
   const handleSignOut = async () => {
     setLoading(true);
     try {
-      await supabase.auth.signOut();
+      if (supabase) { await supabase.auth.signOut(); }
       router.push("/");
       router.refresh();
     } catch (error) {

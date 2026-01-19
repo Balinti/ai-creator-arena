@@ -5,6 +5,10 @@ export async function GET() {
   try {
     const supabase = await createClient();
 
+    if (!supabase) {
+      return NextResponse.json({ error: "Service not configured" }, { status: 503 });
+    }
+
     // Check authentication
     const { data: { user } } = await supabase.auth.getUser();
 

@@ -3,6 +3,9 @@ import { redirect } from 'next/navigation'
 
 export async function getUser() {
   const supabase = await createClient()
+  if (!supabase) {
+    return null
+  }
   const { data: { user } } = await supabase.auth.getUser()
   return user
 }
@@ -17,6 +20,9 @@ export async function requireAuth() {
 
 export async function getUserProfile(userId: string) {
   const supabase = await createClient()
+  if (!supabase) {
+    return null
+  }
   const { data: profile } = await supabase
     .from('profiles')
     .select('*')
@@ -28,6 +34,9 @@ export async function getUserProfile(userId: string) {
 
 export async function getUserSubscription(userId: string) {
   const supabase = await createClient()
+  if (!supabase) {
+    return null
+  }
   const { data: subscription } = await supabase
     .from('subscriptions')
     .select('*')

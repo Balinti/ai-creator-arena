@@ -47,44 +47,46 @@ export default async function DojoPage() {
   if (user) {
     const supabase = await createClient();
 
-    // Check for existing active run
-    const { data: existingRun } = await supabase
-      .from("runs")
-      .select("*")
-      .eq("user_id", user.id)
-      .eq("drill_id", drill.id)
-      .eq("status", "active")
-      .single();
-
-    if (existingRun) {
-      runId = existingRun.id;
-      genUsed = existingRun.gen_used;
-      editUsed = existingRun.edit_used;
-    } else {
-      // Check if user already submitted for this drill
-      const { data: existingSubmission } = await supabase
-        .from("submissions")
-        .select("id")
+    if (supabase) {
+      // Check for existing active run
+      const { data: existingRun } = await supabase
+        .from("runs")
+        .select("*")
         .eq("user_id", user.id)
         .eq("drill_id", drill.id)
+        .eq("status", "active")
         .single();
 
-      if (!existingSubmission) {
-        // Create new run
-        const { data: newRun } = await supabase
-          .from("runs")
-          .insert({
-            user_id: user.id,
-            drill_id: drill.id,
-            gen_budget: limits.genBudget,
-            edit_budget: limits.editBudget,
-            expires_at: drill.ends_at,
-          })
-          .select()
+      if (existingRun) {
+        runId = existingRun.id;
+        genUsed = existingRun.gen_used;
+        editUsed = existingRun.edit_used;
+      } else {
+        // Check if user already submitted for this drill
+        const { data: existingSubmission } = await supabase
+          .from("submissions")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("drill_id", drill.id)
           .single();
 
-        if (newRun) {
-          runId = newRun.id;
+        if (!existingSubmission) {
+          // Create new run
+          const { data: newRun } = await supabase
+            .from("runs")
+            .insert({
+              user_id: user.id,
+              drill_id: drill.id,
+              gen_budget: limits.genBudget,
+              edit_budget: limits.editBudget,
+              expires_at: drill.ends_at,
+            })
+            .select()
+            .single();
+
+          if (newRun) {
+            runId = newRun.id;
+          }
         }
       }
     }

@@ -43,6 +43,10 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient();
     const adminClient = createAdminClient();
 
+    if (!supabase || !adminClient) {
+      return NextResponse.json({ error: "Service not configured" }, { status: 503 });
+    }
+
     // Check authentication
     const { data: { user } } = await supabase.auth.getUser();
 
