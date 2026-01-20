@@ -6,6 +6,7 @@ import { DojoClient } from "@/components/dojo/DojoClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { GoogleAuth } from "@/components/GoogleAuth";
 import { AlertCircle, Pen } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -16,21 +17,34 @@ export default async function DojoPage() {
 
   if (!drill) {
     return (
-      <div className="container mx-auto px-4 py-20">
-        <Card className="max-w-lg mx-auto text-center">
-          <CardHeader>
-            <AlertCircle className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-            <CardTitle>No Active Drill</CardTitle>
-            <CardDescription>
-              There&apos;s no active writing drill at the moment. Check back soon for the next challenge!
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link href="/">
-              <Button variant="outline">Return Home</Button>
+      <div className="min-h-screen bg-background">
+        <header className="border-b">
+          <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+            <Link href="/" className="font-bold text-xl flex items-center gap-2">
+              <Pen className="h-6 w-6" />
+              AI Creator Arena
             </Link>
-          </CardContent>
-        </Card>
+            <nav className="flex items-center gap-4">
+              <GoogleAuth />
+            </nav>
+          </div>
+        </header>
+        <div className="container mx-auto px-4 py-20">
+          <Card className="max-w-lg mx-auto text-center">
+            <CardHeader>
+              <AlertCircle className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+              <CardTitle>No Active Drill</CardTitle>
+              <CardDescription>
+                There&apos;s no active writing drill at the moment. Check back soon for the next challenge!
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Link href="/">
+                <Button variant="outline">Return Home</Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     );
   }
@@ -102,20 +116,7 @@ export default async function DojoPage() {
             AI Creator Arena
           </Link>
           <nav className="flex items-center gap-4">
-            {user ? (
-              <>
-                <Link href="/dashboard">
-                  <Button variant="ghost">Dashboard</Button>
-                </Link>
-                <Link href="/account">
-                  <Button variant="outline">Account</Button>
-                </Link>
-              </>
-            ) : (
-              <Link href="/auth">
-                <Button variant="outline">Sign In</Button>
-              </Link>
-            )}
+            <GoogleAuth />
           </nav>
         </div>
       </header>

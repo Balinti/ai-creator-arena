@@ -2,12 +2,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getUser } from "@/lib/auth";
+import { GoogleAuth } from "@/components/GoogleAuth";
 import { Pen, Target, Users, Award, Zap, BookOpen } from "lucide-react";
 
-export default async function HomePage() {
-  const user = await getUser();
-
+export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
@@ -18,20 +16,10 @@ export default async function HomePage() {
             AI Creator Arena
           </Link>
           <nav className="flex items-center gap-4">
-            {user ? (
-              <>
-                <Link href="/dashboard">
-                  <Button variant="ghost">Dashboard</Button>
-                </Link>
-                <Link href="/account">
-                  <Button variant="outline">Account</Button>
-                </Link>
-              </>
-            ) : (
-              <Link href="/auth">
-                <Button variant="outline">Sign In</Button>
-              </Link>
-            )}
+            <Link href="/dojo">
+              <Button variant="ghost">Dojo</Button>
+            </Link>
+            <GoogleAuth />
           </nav>
         </div>
       </header>
@@ -56,11 +44,6 @@ export default async function HomePage() {
               <Button size="lg" className="text-lg px-8">
                 <Zap className="mr-2 h-5 w-5" />
                 Try it now
-              </Button>
-            </Link>
-            <Link href="/auth">
-              <Button size="lg" variant="outline" className="text-lg px-8">
-                Create free account
               </Button>
             </Link>
           </div>

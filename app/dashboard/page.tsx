@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { UpgradeCard } from "@/components/pricing/UpgradeCard";
 import Link from "next/link";
+import { GoogleAuth } from "@/components/GoogleAuth";
 import { Pen, Trophy, Target, Clock, ExternalLink } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -70,9 +71,7 @@ export default async function DashboardPage() {
             <Link href="/dojo">
               <Button variant="ghost">Dojo</Button>
             </Link>
-            <Link href="/account">
-              <Button variant="outline">Account</Button>
-            </Link>
+            <GoogleAuth />
           </nav>
         </div>
       </header>

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { UpgradeCard } from "@/components/pricing/UpgradeCard";
 import Link from "next/link";
+import { GoogleAuth } from "@/components/GoogleAuth";
 import { Pen, User, CreditCard, LogOut } from "lucide-react";
 import { SignOutButton } from "./SignOutButton";
 
@@ -32,9 +33,7 @@ export default async function AccountPage() {
             <Link href="/dojo">
               <Button variant="ghost">Dojo</Button>
             </Link>
-            <Link href="/dashboard">
-              <Button variant="ghost">Dashboard</Button>
-            </Link>
+            <GoogleAuth />
           </nav>
         </div>
       </header>
